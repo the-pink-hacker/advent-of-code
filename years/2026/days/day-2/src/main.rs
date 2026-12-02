@@ -1,10 +1,13 @@
+use std::collections::HashMap;
+
 use common::*;
 
 include_input!(INPUT);
 
-#[derive(Debug, PartialEq, Eq, PartialOrd, Ord, Clone, Copy)]
+#[derive(Debug, Default, PartialEq, Eq, PartialOrd, Ord, Clone, Copy, Hash)]
 #[repr(u8)]
 enum Waypoint {
+    #[default]
     Red = 0,
     Orange = 1,
     Yellow = 2,
@@ -48,7 +51,7 @@ fn get_waypoints(input: &str) -> impl Iterator<Item = anyhow::Result<Waypoint>> 
 }
 
 fn part_one(program: &str) -> anyhow::Result<u32> {
-    let mut current = Waypoint::Red;
+    let mut current = Waypoint::default();
     let mut total = 0;
 
     for waypoint in get_waypoints(program) {
@@ -60,8 +63,43 @@ fn part_one(program: &str) -> anyhow::Result<u32> {
     Ok(total)
 }
 
+fn part_two(program: &str) -> anyhow::Result<u32> {
+    let mut table = HashMap::<_, usize>::new();
+
+    for waypoint in get_waypoints(program) {
+        let waypoint = waypoint?;
+        *table.entry(waypoint).or_default() += 1;
+    }
+
+    let search = [
+        Waypoint::Red,
+        Waypoint::Violet,
+        Waypoint::Blue,
+        Waypoint::Green,
+        Waypoint::Yellow,
+        Waypoint::Orange,
+    ]
+    .into_iter();
+
+    let mut current = Waypoint::default();
+    let mut total = 0;
+
+    for next in search {
+        if let Some(next_count) = table.get(&next) {
+            total += current.distance(next) as u32;
+            current = next;
+
+            if *next_count > 1 {
+                total += 6 * (next_count - 1) as u32;
+            }
+        }
+    }
+
+    Ok(total)
+}
+
 fn main() -> anyhow::Result<()> {
-    advent_solution(2026, 1, part_one(INPUT)?, 0);
+    advent_solution(2026, 1, part_one(INPUT)?, part_two(INPUT)?);
 
     Ok(())
 }
@@ -72,16 +110,41 @@ mod tests {
 
     #[test]
     fn example_part_one_0() {
-        assert_eq!(part_one("roygbv").unwrap(), 11);
+        assert_eq!(part_one("obbvb").unwrap(), 16);
     }
 
     #[test]
     fn example_part_one_1() {
-        assert_eq!(part_one("vbgyor").unwrap(), 30);
+        assert_eq!(part_one("roygbv").unwrap(), 11);
     }
 
     #[test]
     fn example_part_one_2() {
+        assert_eq!(part_one("vbgyor").unwrap(), 30);
+    }
+
+    #[test]
+    fn example_part_one_3() {
         assert_eq!(part_one("vvvvvv").unwrap(), 35);
+    }
+
+    #[test]
+    fn example_part_two_0() {
+        assert_eq!(part_two("rybryb").unwrap(), 32);
+    }
+
+    #[test]
+    fn example_part_two_1() {
+        assert_eq!(part_two("vrvbvg").unwrap(), 33);
+    }
+
+    #[test]
+    fn example_part_two_2() {
+        assert_eq!(part_two("groovyyoyo").unwrap(), 55);
+    }
+
+    #[test]
+    fn example_part_two_3() {
+        assert_eq!(part_two("roygbvroygbvroygbv").unwrap(), 103);
     }
 }
