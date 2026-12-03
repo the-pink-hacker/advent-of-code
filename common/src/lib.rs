@@ -4,11 +4,13 @@ use std::{fmt::Display, iter::Step};
 
 use num_traits::PrimInt;
 
+pub mod prelude {
+    pub use crate::advent_solution;
+    pub use crate::include_input;
+}
+
 pub fn advent_solution(year: u16, day: u8, part_one: impl Display, part_two: impl Display) {
-    println!(
-        "=== {} Day {} ===\n\nPart One:\n{}\n\nPart Two:\n{}",
-        year, day, part_one, part_two
-    );
+    println!("=== {year} Day {day} ===\n\nPart One:\n{part_one}\n\nPart Two:\n{part_two}");
 }
 
 pub fn width_height_start_2d_iter<W, H>(

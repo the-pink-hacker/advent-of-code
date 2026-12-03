@@ -1,11 +1,10 @@
 use std::collections::HashMap;
 
-use common::*;
+use common::prelude::*;
 
 include_input!(INPUT);
 
 fn parse_values(input: &str) -> anyhow::Result<HashMap<u16, usize>> {
-    println!("{}", input);
     let values = input.lines().map(str::parse::<u16>);
     let mut output = HashMap::new();
 
@@ -21,7 +20,7 @@ fn part_one(table: &HashMap<u16, usize>) -> u32 {
 
     values.sort_by_key(|(_, count)| *count);
 
-    let values = values.iter().rev().take(3).map(|(id, _)| **id as u32);
+    let values = values.iter().rev().take(3).map(|(id, _)| u32::from(**id));
 
     values.product()
 }
@@ -31,7 +30,7 @@ fn part_two(table: &HashMap<u16, usize>) -> u32 {
 
     values.sort_by_key(|(_, count)| *count);
 
-    let values = values.iter().take(3).map(|(id, _)| **id as u32);
+    let values = values.iter().take(3).map(|(id, _)| u32::from(**id));
 
     values.product()
 }

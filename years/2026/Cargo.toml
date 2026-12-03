@@ -11,6 +11,12 @@ license = "GPL-3.0-or-later"
 repository = "https://github.thepinkhacker.com/advent-of-code"
 edition = "2024"
 
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+pedantic = { level = "deny", priority = -1 }
+
 [workspace.dependencies]
 anyhow = "1.0.105"
 common = { path = "../../common" }

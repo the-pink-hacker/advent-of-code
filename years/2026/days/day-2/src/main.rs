@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use common::*;
+use common::prelude::*;
 
 include_input!(INPUT);
 
@@ -17,11 +17,11 @@ enum Waypoint {
 }
 
 impl Waypoint {
-    fn distance(&self, next: Self) -> u8 {
-        if next > *self {
-            next as u8 - *self as u8
+    fn distance(self, next: Self) -> u8 {
+        if next > self {
+            next as u8 - self as u8
         } else {
-            6 + next as u8 - *self as u8
+            6 + next as u8 - self as u8
         }
     }
 }
@@ -56,7 +56,7 @@ fn part_one(program: &str) -> anyhow::Result<u32> {
 
     for waypoint in get_waypoints(program) {
         let next = waypoint?;
-        total += current.distance(next) as u32;
+        total += u32::from(current.distance(next));
         current = next;
     }
 
@@ -64,7 +64,7 @@ fn part_one(program: &str) -> anyhow::Result<u32> {
 }
 
 fn part_two(program: &str) -> anyhow::Result<u32> {
-    let mut table = HashMap::<_, usize>::new();
+    let mut table = HashMap::<_, u32>::new();
 
     for waypoint in get_waypoints(program) {
         let waypoint = waypoint?;
@@ -86,11 +86,11 @@ fn part_two(program: &str) -> anyhow::Result<u32> {
 
     for next in search {
         if let Some(next_count) = table.get(&next) {
-            total += current.distance(next) as u32;
+            total += u32::from(current.distance(next));
             current = next;
 
             if *next_count > 1 {
-                total += 6 * (next_count - 1) as u32;
+                total += 6 * (next_count - 1);
             }
         }
     }
