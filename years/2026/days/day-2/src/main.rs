@@ -129,6 +129,11 @@ mod tests {
     }
 
     #[test]
+    fn example_part_one_final() {
+        assert_eq!(part_one(INPUT).unwrap(), 3_790);
+    }
+
+    #[test]
     fn example_part_two_0() {
         assert_eq!(part_two("rybryb").unwrap(), 32);
     }
@@ -146,5 +151,10 @@ mod tests {
     #[test]
     fn example_part_two_3() {
         assert_eq!(part_two("roygbvroygbvroygbv").unwrap(), 103);
+    }
+
+    #[test]
+    fn example_part_two_final() {
+        assert_eq!(part_two(INPUT).unwrap(), 6_409);
     }
 }

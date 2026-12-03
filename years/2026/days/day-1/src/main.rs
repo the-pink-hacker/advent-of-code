@@ -72,14 +72,24 @@ mod tests {
     #[test]
     fn part_one_example() {
         let table = parse_values(EXAMPLE).unwrap();
+        assert_eq!(part_one(&table), 186_276);
+    }
 
-        assert_eq!(part_one(&table), 186276);
+    #[test]
+    fn part_one_final() {
+        let table = parse_values(INPUT).unwrap();
+        assert_eq!(part_one(&table), 52_416_072);
     }
 
     #[test]
     fn part_two_example() {
         let table = parse_values(EXAMPLE).unwrap();
+        assert_eq!(part_two(&table), 193_050);
+    }
 
-        assert_eq!(part_two(&table), 193050)
+    #[test]
+    fn part_two_final() {
+        let table = parse_values(INPUT).unwrap();
+        assert_eq!(part_two(&table), 21_901_376);
     }
 }
