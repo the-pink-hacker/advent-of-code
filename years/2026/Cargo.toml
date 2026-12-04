@@ -3,6 +3,7 @@ resolver = "3"
 members = [
     "days/day-1",
     "days/day-2",
+    "days/day-3",
 ]
 
 [workspace.package]
