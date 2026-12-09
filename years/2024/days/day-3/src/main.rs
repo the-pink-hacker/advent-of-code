@@ -1,6 +1,6 @@
 use std::{iter::Peekable, str::Chars};
 
-use common::*;
+use advent::*;
 
 include_input!(INPUT);
 

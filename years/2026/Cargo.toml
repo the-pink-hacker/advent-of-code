@@ -1,9 +1,11 @@
 [workspace]
 resolver = "3"
 members = [
+    "advent_2026",
     "days/day-1",
     "days/day-2",
     "days/day-3",
+    "days/day-4",
 ]
 
 [workspace.package]
@@ -20,5 +22,6 @@ pedantic = { level = "deny", priority = -1 }
 
 [workspace.dependencies]
 anyhow = "1.0.105"
-common = { path = "../../common" }
+advent = { path = "../../common" }
+advent_2026 = { path = "advent_2026" }
 

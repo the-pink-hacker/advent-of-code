@@ -4,7 +4,7 @@ use std::{
 };
 
 use anyhow::{Context, anyhow};
-use common::*;
+use advent::*;
 
 include_input!(INPUT);
 

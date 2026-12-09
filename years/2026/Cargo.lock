@@ -3,6 +3,20 @@
 version = 4
 
 [[package]]
+name = "advent"
+version = "0.1.0"
+dependencies = [
+ "num-traits",
+]
+
+[[package]]
+name = "advent_2026"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
 name = "anyhow"
 version = "1.0.105"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -15,34 +29,37 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 
 [[package]]
-name = "common"
-version = "0.1.0"
-dependencies = [
- "num-traits",
-]
-
-[[package]]
 name = "day-1"
 version = "1.0.0"
 dependencies = [
+ "advent",
  "anyhow",
- "common",
 ]
 
 [[package]]
 name = "day-2"
 version = "1.0.0"
 dependencies = [
+ "advent",
+ "advent_2026",
  "anyhow",
- "common",
 ]
 
 [[package]]
 name = "day-3"
 version = "1.0.0"
 dependencies = [
+ "advent",
  "anyhow",
- "common",
+]
+
+[[package]]
+name = "day-4"
+version = "1.0.0"
+dependencies = [
+ "advent",
+ "advent_2026",
+ "anyhow",
 ]
 
 [[package]]

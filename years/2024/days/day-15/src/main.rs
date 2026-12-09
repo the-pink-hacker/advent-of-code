@@ -1,4 +1,4 @@
-use common::*;
+use advent::*;
 
 include_input!(INPUT);
 

@@ -1,6 +1,6 @@
 use std::cmp::Ordering;
 
-use common::*;
+use advent::*;
 
 include_input!(INPUT);
 

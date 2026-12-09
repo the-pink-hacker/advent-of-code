@@ -1,6 +1,6 @@
 use std::collections::HashSet;
 
-use common::*;
+use advent::*;
 
 include_input!(INPUT);
 

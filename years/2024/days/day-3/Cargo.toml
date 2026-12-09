@@ -7,5 +7,5 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-common = { path = "../../../../common" }
+advent = { path = "../../../../common" }
 #pcre2 = "0.2.9"

@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use common::prelude::*;
+use advent::prelude::*;
 
 include_input!(INPUT);
 

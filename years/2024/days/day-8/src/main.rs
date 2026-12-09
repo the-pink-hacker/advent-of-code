@@ -1,6 +1,6 @@
 use std::collections::{HashMap, HashSet};
 
-use common::*;
+use advent::*;
 use itertools::Itertools;
 
 include_input!(INPUT);

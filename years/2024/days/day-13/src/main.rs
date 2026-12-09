@@ -1,4 +1,4 @@
-use common::*;
+use advent::*;
 
 const CONVERSION_OFFSET: u64 = 10_000_000_000_000;
 

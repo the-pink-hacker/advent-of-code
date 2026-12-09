@@ -1,0 +1,13 @@
+[package]
+name = "advent_2026"
+version = "0.1.0"
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+edition.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+
+[lints]
+workspace = true

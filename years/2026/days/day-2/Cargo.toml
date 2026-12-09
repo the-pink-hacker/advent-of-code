@@ -11,4 +11,5 @@ workspace = true
 
 [dependencies]
 anyhow.workspace = true
-common.workspace = true
+advent.workspace = true
+advent_2026.workspace = true

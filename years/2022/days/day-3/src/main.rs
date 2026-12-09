@@ -1,6 +1,6 @@
 #![feature(iter_array_chunks)]
 
-use common::*;
+use advent::*;
 
 include_input!(INPUT);
 

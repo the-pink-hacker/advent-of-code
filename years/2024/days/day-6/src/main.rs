@@ -1,6 +1,6 @@
 use std::{cell::OnceCell, collections::HashSet, sync::atomic::AtomicU32};
 
-use common::*;
+use advent::*;
 
 // If you see rayon you know this ain't good code
 use rayon::prelude::*;

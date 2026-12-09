@@ -1,0 +1,15 @@
+[package]
+name = "day-4"
+version = "1.0.0"
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+edition.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+advent.workspace = true
+advent_2026.workspace = true

@@ -1,7 +1,7 @@
 use std::collections::HashSet;
 
 use anyhow::bail;
-use common::prelude::*;
+use advent::prelude::*;
 
 include_input!(INPUT);
 
@@ -20,7 +20,7 @@ impl Grid {
         } else {
             bail!("No new lines found.")
         };
-        let trees = common::width_height_2d_iter(width, height)
+        let trees = advent::width_height_2d_iter(width, height)
             .zip(value.bytes().filter(|x| !x.is_ascii_whitespace()))
             .filter_map(|(position, x)| if x == b'#' { Some(position) } else { None })
             .collect();

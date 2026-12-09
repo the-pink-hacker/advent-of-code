@@ -1,22 +1,15 @@
+use advent_2026::Color6;
 use std::collections::HashMap;
 
-use common::prelude::*;
+use advent::prelude::*;
 
 include_input!(INPUT);
 
-#[derive(Debug, Default, PartialEq, Eq, PartialOrd, Ord, Clone, Copy, Hash)]
-#[repr(u8)]
-enum Waypoint {
-    #[default]
-    Red = 0,
-    Orange = 1,
-    Yellow = 2,
-    Green = 3,
-    Blue = 4,
-    Violet = 5,
+trait Waypoint {
+    fn distance(self, next: Self) -> u8;
 }
 
-impl Waypoint {
+impl Waypoint for Color6 {
     fn distance(self, next: Self) -> u8 {
         if next > self {
             next as u8 - self as u8
@@ -26,32 +19,16 @@ impl Waypoint {
     }
 }
 
-impl TryFrom<u8> for Waypoint {
-    type Error = anyhow::Error;
-
-    fn try_from(value: u8) -> anyhow::Result<Self> {
-        match value {
-            b'r' => Ok(Self::Red),
-            b'o' => Ok(Self::Orange),
-            b'y' => Ok(Self::Yellow),
-            b'g' => Ok(Self::Green),
-            b'b' => Ok(Self::Blue),
-            b'v' => Ok(Self::Violet),
-            _ => Err(anyhow::anyhow!("Unknown waypoint color of 0b{value}")),
-        }
-    }
-}
-
-fn get_waypoints(input: &str) -> impl Iterator<Item = anyhow::Result<Waypoint>> {
+fn get_waypoints(input: &str) -> impl Iterator<Item = anyhow::Result<Color6>> {
     input
         .bytes()
         // Ignore new line etc
         .filter(|char| !char.is_ascii_whitespace())
-        .map(Waypoint::try_from)
+        .map(Color6::try_from)
 }
 
 fn part_one(program: &str) -> anyhow::Result<u32> {
-    let mut current = Waypoint::default();
+    let mut current = Color6::default();
     let mut total = 0;
 
     for waypoint in get_waypoints(program) {
@@ -72,16 +49,16 @@ fn part_two(program: &str) -> anyhow::Result<u32> {
     }
 
     let search = [
-        Waypoint::Red,
-        Waypoint::Violet,
-        Waypoint::Blue,
-        Waypoint::Green,
-        Waypoint::Yellow,
-        Waypoint::Orange,
+        Color6::Red,
+        Color6::Violet,
+        Color6::Blue,
+        Color6::Green,
+        Color6::Yellow,
+        Color6::Orange,
     ]
     .into_iter();
 
-    let mut current = Waypoint::default();
+    let mut current = Color6::default();
     let mut total = 0;
 
     for next in search {

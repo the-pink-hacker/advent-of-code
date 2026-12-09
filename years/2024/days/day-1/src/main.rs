@@ -2,7 +2,7 @@
 
 use std::collections::HashMap;
 
-use common::*;
+use advent::*;
 
 include_input!(INPUT);
 
