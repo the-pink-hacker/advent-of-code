@@ -1,7 +1,7 @@
 use std::collections::HashSet;
 
-use anyhow::bail;
 use advent::prelude::*;
+use anyhow::bail;
 
 include_input!(INPUT);
 
@@ -244,6 +244,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg(feature = "final")]
     fn part_one_final() {
         let grid = Grid::from_str(INPUT).unwrap();
         assert_eq!(grid.calculate_courners(), 314);
@@ -362,6 +363,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg(feature = "final")]
     fn part_two_final() {
         let grid = Grid::from_str(INPUT).unwrap();
         assert_eq!(grid.calculate_courners_rotated(), 1596);

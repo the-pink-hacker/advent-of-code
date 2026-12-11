@@ -90,6 +90,7 @@ o??v???y
     }
 
     #[test]
+    #[cfg(feature = "final")]
     fn part_one_final() {
         assert_eq!(part_one(INPUT).unwrap(), 7897);
     }
@@ -103,6 +104,7 @@ o??v???y
     }
 
     #[test]
+    #[cfg(feature = "final")]
     fn part_two_final() {
         assert_eq!(part_two(INPUT).unwrap(), 1589);
     }

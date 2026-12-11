@@ -12,3 +12,7 @@ workspace = true
 [dependencies]
 anyhow.workspace = true
 advent.workspace = true
+
+[features]
+default = ["final"]
+final = []

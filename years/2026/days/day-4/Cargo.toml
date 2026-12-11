@@ -13,3 +13,7 @@ workspace = true
 anyhow.workspace = true
 advent.workspace = true
 advent_2026.workspace = true
+
+[features]
+default = ["final"]
+final = []

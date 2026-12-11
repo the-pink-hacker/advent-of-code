@@ -106,6 +106,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg(feature = "final")]
     fn example_part_one_final() {
         assert_eq!(part_one(INPUT).unwrap(), 3_790);
     }
@@ -131,6 +132,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg(feature = "final")]
     fn example_part_two_final() {
         assert_eq!(part_two(INPUT).unwrap(), 6_409);
     }

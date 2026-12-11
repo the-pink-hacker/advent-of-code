@@ -76,6 +76,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg(feature = "final")]
     fn part_one_final() {
         let table = parse_values(INPUT).unwrap();
         assert_eq!(part_one(&table), 52_416_072);
@@ -88,6 +89,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg(feature = "final")]
     fn part_two_final() {
         let table = parse_values(INPUT).unwrap();
         assert_eq!(part_two(&table), 21_901_376);
